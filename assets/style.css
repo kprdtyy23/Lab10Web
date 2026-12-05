@@ -1,0 +1,107 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f6f9;
+    color: #333;
+}
+
+header {
+    background: #263849;
+    color: white;
+    padding: 20px 30px;
+}
+
+header h2 {
+    margin: 0;
+}
+
+header p {
+    margin-bottom: 0;
+}
+
+.container {
+    display: flex;
+    min-height: 75vh;
+}
+
+aside {
+    width: 220px;
+    background: #e3e9ef;
+    padding: 20px;
+}
+
+aside ul {
+    padding-left: 20px;
+}
+
+aside li {
+    margin-bottom: 15px;
+}
+
+aside a {
+    color: #263849;
+    text-decoration: none;
+}
+
+main {
+    flex: 1;
+    padding: 30px;
+    overflow-x: auto;
+}
+
+h2 {
+    color: #263849;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: #263849;
+    color: white;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+button, .btn {
+    background: #1769aa;
+    color: white;
+    border: none;
+    padding: 9px 14px;
+    cursor: pointer;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+button:hover, .btn:hover {
+    opacity: 0.85;
+}
+
+input {
+    padding: 9px;
+    width: 100%;
+    max-width: 400px;
+}
+
+footer {
+    background: #263849;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+form p {
+    margin-bottom: 18px;
+}

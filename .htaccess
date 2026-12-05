@@ -1,0 +1,10 @@
+RewriteEngine On
+
+RewriteBase /Sesi12/Lab10Web/
+
+# Jika file atau folder benar-benar ada, akses langsung
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Arahkan URL ke index.php
+RewriteRule ^([a-zA-Z0-9_-]+)/?$ index.php?page=$1 [L,QSA]
