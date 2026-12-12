@@ -175,3 +175,111 @@ Pengujian dilakukan melalui browser menggunakan server lokal Laragon.
 Berdasarkan praktikum yang telah dilakukan, konsep OOP pada PHP dapat digunakan untuk membuat program yang lebih terstruktur dan mudah dikembangkan. Penggunaan class database membantu proses pengelolaan data, sedangkan template dan routing membuat aplikasi lebih modular.
 
 Selain itu, fitur CRUD berhasil diterapkan pada data pengguna dan data barang menggunakan database MySQL. Dengan demikian, praktikum ini memberikan pemahaman mengenai dasar pengembangan aplikasi web PHP berbasis OOP dan modular.
+
+
+---
+
+# PRAKTIKUM 11: AUTHENTICATION DAN SESSION MANAGEMENT
+
+## 1. Deskripsi Praktikum
+
+Praktikum 11 membahas penerapan Authentication dan Session Management pada aplikasi PHP. Praktikum ini merupakan pengembangan dari project Praktikum 10 dengan menambahkan fitur registrasi, login, logout, dashboard, profil pengguna, serta pembatasan hak akses berdasarkan role pengguna.
+
+## 2. Tujuan Praktikum
+
+1. Memahami konsep authentication dan session pada PHP.
+2. Membuat fitur registrasi dan login pengguna.
+3. Menerapkan password hashing menggunakan `password_hash()` dan `password_verify()`.
+4. Mengelola session pengguna.
+5. Menerapkan hak akses berdasarkan role admin dan user.
+6. Melindungi halaman tertentu agar hanya dapat diakses oleh pengguna yang sudah login.
+
+## 3. Persiapan Database
+
+Database yang digunakan tetap `latihan_oop` dengan tabel `users`.
+
+Terdapat penambahan dua kolom baru, yaitu `password_hash` dan `role`.
+
+Query yang digunakan:
+
+```sql
+ALTER TABLE users
+ADD COLUMN password_hash VARCHAR(255) NULL,
+ADD COLUMN role VARCHAR(20) NOT NULL DEFAULT 'user';
+```
+
+Struktur tabel `users` setelah perubahan:
+
+- id
+- nama
+- email
+- password_hash
+- role
+
+Password disimpan dalam bentuk hash untuk meningkatkan keamanan data pengguna.
+
+## 4. Penambahan File dan Folder
+
+Pada Praktikum 11 terdapat beberapa file dan folder baru:
+
+```text
+class/
+└── Auth.php
+
+module/
+├── auth/
+│   ├── register.php
+│   ├── login.php
+│   └── logout.php
+├── dashboard/
+│   └── index.php
+├── profile/
+│   └── index.php
+└── admin/
+    └── kelola.php
+```
+
+Selain itu, file `Database.php`, `index.php`, dan `template/sidebar.php` diperbarui untuk mendukung fitur authentication dan session management.
+
+## 5. Hasil Praktikum dan Dokumentasi
+
+Dokumentasi hasil pengujian Praktikum 11:
+
+1. Dashboard pengguna dengan role user.
+   
+   ![Dashboard User](ss/user.png)
+
+2. Dashboard pengguna dengan role admin.
+   
+   ![Dashboard Admin](ss/admin.png)
+
+3. Halaman khusus admin.
+   
+   ![Halaman Admin](ss/login%20admin.png)
+
+4. Pengujian akses admin menggunakan akun user yang menghasilkan pesan 404.
+   
+   ![Akses Admin Ditolak](ss/404%20admin.png)
+
+5. Database yang menampilkan password dalam bentuk hash.
+   
+   ![Password Hash](ss/pw%20no%20hash.png)
+
+## 6. Pengujian Aplikasi
+
+| No. | Pengujian | Hasil |
+|---|---|---|
+| 1 | Registrasi pengguna | Berhasil |
+| 2 | Login menggunakan email dan password | Berhasil |
+| 3 | Password tersimpan dalam bentuk hash | Berhasil |
+| 4 | Menampilkan dashboard pengguna | Berhasil |
+| 5 | Menampilkan profil pengguna | Berhasil |
+| 6 | Logout dan mengakhiri session | Berhasil |
+| 7 | Melindungi halaman yang membutuhkan login | Berhasil |
+| 8 | Akses halaman khusus admin | Berhasil |
+| 9 | Membatasi akses berdasarkan role | Berhasil |
+| 10 | Menampilkan pesan 403 untuk user yang mengakses halaman admin | Berhasil |
+
+## 7. Kesimpulan
+
+Pada Praktikum 11 telah berhasil diterapkan fitur Authentication dan Session Management pada aplikasi PHP. Aplikasi dapat melakukan registrasi, login, logout, mengelola session, serta membatasi akses berdasarkan role pengguna. Dengan penerapan password hashing dan pembatasan hak
